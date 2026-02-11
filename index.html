@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>記帳 App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>記帳 App</h1>
+      <p class="subtitle">記錄每日花費 · 定時輸出 JSON</p>
+    </header>
+
+    <section class="form-section">
+      <h2>新增花費</h2>
+      <form id="expense-form">
+        <div class="field">
+          <label for="date">日期</label>
+          <input type="date" id="date" required>
+        </div>
+        <div class="field">
+          <label for="amount">金額</label>
+          <input type="number" id="amount" min="0" step="0.01" placeholder="0" required>
+        </div>
+        <div class="field">
+          <label for="category">類別</label>
+          <select id="category">
+            <option value="飲食">飲食</option>
+            <option value="交通">交通</option>
+            <option value="娛樂">娛樂</option>
+            <option value="購物">購物</option>
+            <option value="住宿">住宿</option>
+            <option value="其他">其他</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="note">備註</label>
+          <input type="text" id="note" placeholder="選填">
+        </div>
+        <button type="submit" class="btn btn-primary">新增</button>
+      </form>
+    </section>
+
+    <section class="export-section">
+      <h2>輸出 JSON</h2>
+      <div class="export-actions">
+        <button type="button" id="btn-export-now" class="btn btn-secondary">立即輸出 JSON</button>
+        <div class="auto-export">
+          <label>
+            <input type="checkbox" id="auto-export" checked>
+            定時輸出（每 <input type="number" id="export-interval" value="5" min="1" max="60"> 分鐘）
+          </label>
+        </div>
+      </div>
+      <p class="hint" id="last-export-hint"></p>
+    </section>
+
+    <section class="list-section">
+      <h2>花費紀錄</h2>
+      <ul id="expense-list"></ul>
+      <p id="empty-msg" class="empty-msg">尚無紀錄，請新增花費。</p>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
